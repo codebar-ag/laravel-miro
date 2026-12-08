@@ -36,8 +36,14 @@ Miro is an online collaborative whiteboard platform that enables teams to work e
 
 | Package  | PHP           | Laravel       |
 |----------|---------------|---------------|
-| v1.x     | ^8.5          | ^13.0         |
+| v14.x    | ^8.5          | ^13.0         |
 | v0.1.1   | ^8.4          | ^12.0 \| ^13.0 |
+
+### Upgrading to v14
+
+v14 changes only the requirements: PHP 8.5 and Laravel 13. The public API is unchanged. The version jumps
+from v0.x to v14 to align with the codebar package fleet; upgrade with
+`composer require codebar-ag/laravel-miro:^14.0`.
 
 ## ⚙️ Installation
 
