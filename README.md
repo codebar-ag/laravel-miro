@@ -36,6 +36,7 @@ Miro is an online collaborative whiteboard platform that enables teams to work e
 
 | Package  | PHP           | Laravel       |
 |----------|---------------|---------------|
+| v1.x     | ^8.5          | ^13.0         |
 | v0.1.1   | ^8.4          | ^12.0 \| ^13.0 |
 
 ## ⚙️ Installation
