@@ -14,7 +14,7 @@ class GetBoardsDto
         public readonly ?string $sort = null,
     ) {}
 
-    /** @return array<string, mixed> */
+    /** @return array<string, string|int> */
     public function toArray(): array
     {
         return array_filter([

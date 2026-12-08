@@ -50,3 +50,20 @@ it('sets optional fields to null when absent', function () {
         ->and($dto->createdAt)->toBeNull()
         ->and($dto->modifiedAt)->toBeNull();
 });
+
+it('falls back to defaults for missing or invalid fields and casts integer coordinates', function () {
+    $dto = StickyNoteDto::fromResponse([
+        'data' => ['content' => ['rich' => 'text']],
+        'style' => 'not-an-object',
+        'position' => ['x' => 5, 'y' => 7],
+        'geometry' => ['width' => 'wide'],
+    ]);
+
+    expect($dto->id)->toBe('')
+        ->and($dto->type)->toBe('sticky_note')
+        ->and($dto->content)->toBeNull()
+        ->and($dto->fillColor)->toBeNull()
+        ->and($dto->positionX)->toBe(5.0)
+        ->and($dto->positionY)->toBe(7.0)
+        ->and($dto->width)->toBeNull();
+});

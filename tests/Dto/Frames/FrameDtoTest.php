@@ -44,3 +44,19 @@ it('sets optional fields to null when absent', function () {
         ->and($dto->createdAt)->toBeNull()
         ->and($dto->modifiedAt)->toBeNull();
 });
+
+it('falls back to defaults for missing or invalid fields and casts integer coordinates', function () {
+    $dto = FrameDto::fromResponse([
+        'data' => ['title' => 99],
+        'position' => ['x' => 10, 'y' => 'nope'],
+        'geometry' => ['width' => 800, 'height' => null],
+    ]);
+
+    expect($dto->id)->toBe('')
+        ->and($dto->type)->toBe('frame')
+        ->and($dto->title)->toBeNull()
+        ->and($dto->positionX)->toBe(10.0)
+        ->and($dto->positionY)->toBeNull()
+        ->and($dto->width)->toBe(800.0)
+        ->and($dto->height)->toBeNull();
+});

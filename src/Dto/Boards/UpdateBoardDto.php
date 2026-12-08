@@ -9,7 +9,7 @@ class UpdateBoardDto
         public readonly ?string $description = null,
     ) {}
 
-    /** @return array<string, mixed> */
+    /** @return array<string, string> */
     public function toArray(): array
     {
         return array_filter([

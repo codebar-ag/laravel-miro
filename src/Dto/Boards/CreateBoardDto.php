@@ -10,7 +10,7 @@ class CreateBoardDto
         public readonly ?string $teamId = null,
     ) {}
 
-    /** @return array<string, mixed> */
+    /** @return array<string, string> */
     public function toArray(): array
     {
         return array_filter([

@@ -40,3 +40,17 @@ it('sets optional fields to null when absent', function () {
         ->and($dto->createdAt)->toBeNull()
         ->and($dto->modifiedAt)->toBeNull();
 });
+
+it('falls back to defaults for missing or invalid fields', function () {
+    $dto = BoardDto::fromResponse([
+        'name' => ['not', 'a', 'string'],
+        'type' => null,
+        'team' => 'not-an-object',
+    ]);
+
+    expect($dto->id)->toBe('')
+        ->and($dto->name)->toBe('')
+        ->and($dto->type)->toBe('board')
+        ->and($dto->viewLink)->toBe('')
+        ->and($dto->teamId)->toBeNull();
+});
