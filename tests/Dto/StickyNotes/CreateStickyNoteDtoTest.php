@@ -34,3 +34,9 @@ it('omits null nested sections entirely', function () {
 it('returns empty array when all fields are null', function () {
     expect((new CreateStickyNoteDto)->toArray())->toBe([]);
 });
+
+it('builds each nested section on its own without touching the others', function () {
+    expect((new CreateStickyNoteDto(positionY: 2.0))->toArray())->toBe(['position' => ['y' => 2.0]])
+        ->and((new CreateStickyNoteDto(width: 240.0))->toArray())->toBe(['geometry' => ['width' => 240.0]])
+        ->and((new CreateStickyNoteDto(parentId: 'frame_9'))->toArray())->toBe(['parent' => ['id' => 'frame_9']]);
+});

@@ -37,3 +37,18 @@ it('sets optional fields to null when absent', function () {
         ->and($dto->createdAt)->toBeNull()
         ->and($dto->modifiedAt)->toBeNull();
 });
+
+it('falls back to defaults for missing or invalid fields', function () {
+    $dto = BoardItemDto::fromResponse([
+        'data' => 'not-an-object',
+        'position' => 42,
+        'parent' => ['id' => 123],
+    ]);
+
+    expect($dto->id)->toBe('')
+        ->and($dto->type)->toBe('')
+        ->and($dto->data)->toBeNull()
+        ->and($dto->position)->toBeNull()
+        ->and($dto->geometry)->toBeNull()
+        ->and($dto->parentId)->toBeNull();
+});

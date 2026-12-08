@@ -31,3 +31,8 @@ it('omits null fields', function () {
 it('returns empty array when all fields are null', function () {
     expect((new GetBoardsDto)->toArray())->toBe([]);
 });
+
+it('keeps integer params as integers', function () {
+    expect((new GetBoardsDto(limit: 10, offset: 0))->toArray())
+        ->toBe(['limit' => 10, 'offset' => 0]);
+});

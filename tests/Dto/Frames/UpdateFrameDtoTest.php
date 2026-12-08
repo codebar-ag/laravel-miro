@@ -31,3 +31,9 @@ it('omits null nested sections entirely', function () {
 it('returns empty array when all fields are null', function () {
     expect((new UpdateFrameDto)->toArray())->toBe([]);
 });
+
+it('builds each nested section on its own without touching the others', function () {
+    expect((new UpdateFrameDto(positionX: 1.0))->toArray())->toBe(['position' => ['x' => 1.0]])
+        ->and((new UpdateFrameDto(height: 300.0))->toArray())->toBe(['geometry' => ['height' => 300.0]])
+        ->and((new UpdateFrameDto(parentId: 'frame_9'))->toArray())->toBe(['parent' => ['id' => 'frame_9']]);
+});

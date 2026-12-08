@@ -28,3 +28,11 @@ it('omits null nested sections entirely', function () {
         'data' => ['title' => 'Sprint 1'],
     ]);
 });
+
+it('builds each nested section on its own without touching the others', function () {
+    $title = ['data' => ['title' => 'Sprint 1']];
+
+    expect((new CreateFrameDto(title: 'Sprint 1', positionX: 1.0))->toArray())->toBe($title + ['position' => ['x' => 1.0]])
+        ->and((new CreateFrameDto(title: 'Sprint 1', height: 300.0))->toArray())->toBe($title + ['geometry' => ['height' => 300.0]])
+        ->and((new CreateFrameDto(title: 'Sprint 1', parentId: 'frame_9'))->toArray())->toBe($title + ['parent' => ['id' => 'frame_9']]);
+});
