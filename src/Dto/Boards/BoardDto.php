@@ -2,6 +2,8 @@
 
 namespace CodebarAg\Miro\Dto\Boards;
 
+use Illuminate\Support\Arr;
+
 class BoardDto
 {
     public function __construct(
@@ -14,24 +16,31 @@ class BoardDto
         public ?string $projectId,
         public ?string $createdAt,
         public ?string $modifiedAt,
-    ) {
-    }
+    ) {}
 
-    /**
-     * @param  array{id: string, name: string, description?: string|null, type?: string, viewLink?: string, team?: array{id?: string|null}, project?: array{id?: string|null}, createdAt?: string|null, modifiedAt?: string|null}  $data
-     */
+    /** @param array<string, mixed> $data */
     public static function fromResponse(array $data): self
     {
+        $id = Arr::get($data, 'id', '');
+        $name = Arr::get($data, 'name', '');
+        $description = Arr::get($data, 'description');
+        $type = Arr::get($data, 'type', 'board');
+        $viewLink = Arr::get($data, 'viewLink', '');
+        $teamId = Arr::get($data, 'team.id');
+        $projectId = Arr::get($data, 'project.id');
+        $createdAt = Arr::get($data, 'createdAt');
+        $modifiedAt = Arr::get($data, 'modifiedAt');
+
         return new self(
-            id: $data['id'],
-            name: $data['name'],
-            description: $data['description'] ?? null,
-            type: $data['type'] ?? 'board',
-            viewLink: $data['viewLink'] ?? '',
-            teamId: $data['team']['id'] ?? null,
-            projectId: $data['project']['id'] ?? null,
-            createdAt: $data['createdAt'] ?? null,
-            modifiedAt: $data['modifiedAt'] ?? null,
+            id: is_string($id) ? $id : '',
+            name: is_string($name) ? $name : '',
+            description: is_string($description) ? $description : null,
+            type: is_string($type) ? $type : 'board',
+            viewLink: is_string($viewLink) ? $viewLink : '',
+            teamId: is_string($teamId) ? $teamId : null,
+            projectId: is_string($projectId) ? $projectId : null,
+            createdAt: is_string($createdAt) ? $createdAt : null,
+            modifiedAt: is_string($modifiedAt) ? $modifiedAt : null,
         );
     }
 }
