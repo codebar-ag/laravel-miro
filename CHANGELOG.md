@@ -2,9 +2,9 @@
 
 All notable changes to `laravel-miro` will be documented in this file.
 
-## Unreleased
+## v14.0.0 - 2026-12-08
 
-Released as v14.0.0: the version jumps from v0.x to v14 to align with the codebar package fleet.
+The version jumps from v0.x to v14 to align with the codebar package fleet.
 
 ### Breaking
 - PHP 8.5 and Laravel 13 are required; older versions are no longer supported.
